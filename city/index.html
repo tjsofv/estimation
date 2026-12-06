@@ -1,0 +1,4120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6157d8">
+<meta name="format-detection" content="telephone=no">
+<title>你最适合定居哪座城市 2026</title>
+<style>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #eef0f7;
+  --ink: #24243a;
+  --muted: #7c7b95;
+  --accent: #6157d8;
+  --accent-2: #8f6cf0;
+  --accent-soft: #edeaff;
+  --card: rgba(255, 255, 255, 0.92);
+  --line: rgba(97, 87, 216, 0.14);
+  --danger: #d93c3c;
+  --radius: 20px;
+  --shadow: 0 12px 34px rgba(70, 60, 150, 0.1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1100px 620px at 8% -12%, #ded9ff 0%, transparent 58%),
+    radial-gradient(900px 520px at 108% 2%, #ffe4f1 0%, transparent 52%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ─── Screens ─── */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 26px 16px calc(52px + env(safe-area-inset-bottom));
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.35s ease both;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.wide {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Hero ─── */
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 18px auto 16px;
+  font-size: 36px;
+  background: linear-gradient(135deg, #7d6ee6, #6157d8);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(97, 87, 216, 0.32);
+}
+
+.hero-title {
+  margin-bottom: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.hero-sub {
+  margin-bottom: 22px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* ─── Cards ─── */
+.card {
+  padding: 20px 18px;
+  margin-bottom: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.decl {
+  color: #555472;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+/* ─── Access code ─── */
+.code-card {
+  padding: 22px 18px 18px;
+}
+
+.code-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #4c4a6c;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.code-input {
+  width: 100%;
+  height: 58px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-align: center;
+  text-transform: uppercase;
+  background: #f6f5ff;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.code-input::placeholder {
+  color: #b2afc8;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.code-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(97, 87, 216, 0.12);
+}
+
+.code-input.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+.code-err {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.code-hint {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.info-box {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.info-title {
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.info-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 16px;
+  transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #6f62e2, #6157d8 55%, #7c5fe0);
+  box-shadow: 0 12px 26px rgba(97, 87, 216, 0.32);
+}
+
+.btn-secondary {
+  margin-top: 6px;
+  color: var(--accent);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgba(70, 60, 150, 0.08);
+}
+
+/* ─── Stats ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  padding: 15px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(70, 60, 150, 0.07);
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+.stat-num {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.stat-desc {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ─── Dimension list ─── */
+.dim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dim-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.dim-icon {
+  flex: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dim-name {
+  color: #3d3b5c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dim-desc {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ─── Quiz ─── */
+#screen-quiz .wrap {
+  padding-top: 6px;
+}
+
+.quiz-head {
+  margin-bottom: 16px;
+}
+
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quiz-meta span:first-child {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  background: rgba(97, 87, 216, 0.12);
+  border-radius: 999px;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #7c6bea, #9a7bf5);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.quiz-pct {
+  margin-top: 7px;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.q-card {
+  padding: 24px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.q-text {
+  margin-bottom: 18px;
+  font-size: 19.5px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 13px;
+  text-align: left;
+  background: #f7f6ff;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  transition: background 0.16s, border-color 0.16s, transform 0.1s;
+}
+
+.opt:hover {
+  background: #f1efff;
+}
+
+.opt:active {
+  transform: scale(0.993);
+}
+
+.opt.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(97, 87, 216, 0.16);
+}
+
+.opt-key {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.opt-text {
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.opt-dot {
+  flex: none;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.quiz-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.nav-btn {
+  padding: 10px 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: opacity 0.2s;
+}
+
+.nav-btn:disabled {
+  cursor: default;
+}
+
+.auto-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  transition: opacity 0.2s;
+}
+
+/* ─── Result ─── */
+.result-hero {
+  position: relative;
+  padding: 30px 20px 24px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(145deg, #6054d6 0%, #7b62e6 55%, #9d7cf2 100%);
+  border-radius: 26px;
+  box-shadow: 0 18px 38px rgba(97, 87, 216, 0.3);
+}
+
+.result-hero::before {
+  position: absolute;
+  top: -80px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  content: "";
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 68%);
+  border-radius: 50%;
+}
+
+.result-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0.82;
+}
+
+.result-emoji {
+  margin-top: 10px;
+  font-size: 34px;
+}
+
+.match-pct {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.result-name {
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.result-region {
+  margin-top: 2px;
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tag-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.tag-chip.sm {
+  font-size: 10.5px;
+  padding: 3px 8px;
+}
+
+.kw-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+}
+
+.reason-box {
+  padding: 14px;
+  margin-top: 18px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+}
+
+.reason-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.reason-text {
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.dim-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.dim-row {
+  display: grid;
+  grid-template-columns: 84px 1fr 32px;
+  gap: 10px;
+  align-items: center;
+}
+
+.dim-label {
+  overflow: hidden;
+  color: #555472;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dim-track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  background: #e8e5f5;
+  border-radius: 999px;
+}
+
+.dim-bar {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #7c6bea, #a184f2);
+  border-radius: inherit;
+  transition: width 0.6s ease;
+}
+
+.dim-val {
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.other-card {
+  padding: 14px;
+  background: #f8f7ff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.other-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.other-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.other-score {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.other-region {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.other-card .tag-row {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.other-card .tag-chip {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.other-desc {
+  margin-top: 9px;
+  color: #625f80;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+
+.footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ─── Poster modal ─── */
+.poster-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: rgba(24, 20, 48, 0.74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.poster-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 14px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(10, 8, 30, 0.45);
+  animation: fadeUp 0.25s ease both;
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  background: #ece9f8;
+  border-radius: 16px;
+}
+
+.poster-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  background: rgba(30, 26, 60, 0.55);
+  border-radius: 50%;
+}
+
+.poster-actions {
+  margin-top: 12px;
+}
+
+.poster-hint {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .q-text {
+    font-size: 18px;
+  }
+
+  .match-pct {
+    font-size: 40px;
+  }
+
+  .result-name {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="app-data" type="application/json">{"config":{"id":"city-soul-match","slug":"city","access":{"mode":"static","hashes":["cd46e1d203ffaa88b67fc355525d0dd8054758bbad8a8bfb973f1c6b84cef9b5"]},"title":"你最适合定居哪座城市 2026","subtitle":"CITY SOUL MATCH · 2026","codeTitle":"2026 城市匹配测试","codeHint":"请输入访问码","codePlaceholder":"输入访问码","introTitle":"你最适合定居哪座城市？","introDesc":"40 道题，覆盖 10 个城市偏好维度。每选一项自动进入下一题，完成后从 80 座城市里匹配出最适合你的那一座。","resultLabel":"城市","copy":{"eyebrow":"你的性格与这座城市最匹配","others":"其他适合你的城市","posterLabel":"我的灵魂城市","profileTitle":"你的偏好画像","profileShort":"你的偏好","reasonLead":"与你的城市偏好最合拍","reasonTail":"就是最懂你生活节奏的那座城"},"footer":"本测试结合城市偏好为你匹配定居城市，结果仅供参考。","share":{"brand":"CITY SOUL MATCH · 2026","headline":"2026 城市匹配测试","cta":"测测你适合哪座城市","footer":"结果仅供娱乐参考","url":"","contact":""},"stats":[{"icon":"❓","num":"40道","desc":"精选题目"},{"icon":"⏱️","num":"约3分钟","desc":"轻松完成"},{"icon":"🏙️","num":"80座","desc":"城市覆盖"},{"icon":"🧭","num":"10维度","desc":"偏好匹配"}]},"dimensions":[{"key":"pace","name":"生活节奏","icon":"🕐","desc":"快一点拼机会，还是慢一点过日子","high":"快节奏都市氛围","low":"更松弛慢节奏"},{"key":"food","name":"美食文化","icon":"🍜","desc":"为一顿饭愿意花多少心思","high":"丰富饮食文化","low":"更清淡简单"},{"key":"culture","name":"文化历史","icon":"🏛️","desc":"古迹、博物馆与城市记忆","high":"深厚历史底蕴","low":"更现代轻盈"},{"key":"tech","name":"科技机会","icon":"💻","desc":"科技、创业与职业上升空间","high":"科技与创业机会","low":"更传统安稳"},{"key":"nature","name":"自然环境","icon":"🌿","desc":"山水、公园与推窗见绿","high":"自然山水","low":"更城市便利"},{"key":"nightlife","name":"夜生活","icon":"🌙","desc":"夜市、酒吧与夜晚的社交密度","high":"热闹夜生活","low":"更安静规律"},{"key":"shopping","name":"消费购物","icon":"🛍️","desc":"商场、品牌与消费便利度","high":"丰富商业配套","low":"更简约克制"},{"key":"climate","name":"气候偏好","icon":"🌤️","desc":"温暖湿润，还是四季分明","high":"温暖气候","low":"更凉爽四季分明"},{"key":"cost","name":"居住成本","icon":"🏠","desc":"房价、租金与生活压力","high":"友好生活成本","low":"更高成本换资源"},{"key":"greenery","name":"城市绿化","icon":"🌳","desc":"绿化覆盖、空气与公园","high":"优质绿化与空气","low":"更紧凑高效"}],"questions":[{"id":1,"cat":"🕐 生活节奏","q":"你理想的工作日节奏是？","opts":[{"t":"事情排满，效率拉满","w":{"pace":30}},{"t":"忙闲交替，能喘口气","w":{"pace":10}},{"t":"按部就班，不太赶","w":{"pace":-15}},{"t":"慢一点，准点下班最重要","w":{"pace":-30}}]},{"id":2,"cat":"🕐 生活节奏","q":"通勤时间你能接受到什么程度？","opts":[{"t":"1 小时也没问题，机会更重要","w":{"pace":25,"tech":10}},{"t":"45 分钟左右可以接受","w":{"pace":10}},{"t":"30 分钟内最好","w":{"pace":-10}},{"t":"走路或骑车，超过 20 分钟就难受","w":{"pace":-25,"greenery":10}}]},{"id":3,"cat":"🕐 生活节奏","q":"周末你更想怎么过？","opts":[{"t":"出门社交、看展、探店，排得满满","w":{"pace":20,"nightlife":10}},{"t":"有一两个安排，其余随意","w":{"pace":5}},{"t":"在家休息，偶尔出门","w":{"pace":-20}},{"t":"完全放空，谁也别叫我","w":{"pace":-30,"nature":10}}]},{"id":4,"cat":"🕐 生活节奏","q":"你对加班的态度是？","opts":[{"t":"能接受，趁年轻拼一拼","w":{"pace":30,"cost":-10}},{"t":"偶尔可以，但要有回报","w":{"pace":10}},{"t":"尽量不加班，生活更重要","w":{"pace":-20}},{"t":"拒绝内卷，到点就走","w":{"pace":-30}}]},{"id":5,"cat":"🍜 美食偏好","q":"你吃饭最看重什么？","opts":[{"t":"味道够重、够过瘾","w":{"food":30}},{"t":"食材新鲜、口味舒服","w":{"food":10}},{"t":"方便快捷，填饱就行","w":{"food":-15}},{"t":"不太在意，能吃就好","w":{"food":-25}}]},{"id":6,"cat":"🍜 美食偏好","q":"你对街头小吃的态度是？","opts":[{"t":"城市的灵魂，必须常吃","w":{"food":30,"culture":5}},{"t":"偶尔吃，换换口味","w":{"food":10}},{"t":"更愿意去正规餐厅","w":{"food":-10}},{"t":"很少吃路边摊","w":{"food":-20}}]},{"id":7,"cat":"🍜 美食偏好","q":"你愿意为一顿好吃的排多久队？","opts":[{"t":"两小时也愿意","w":{"food":30}},{"t":"半小时可以接受","w":{"food":15}},{"t":"最多十分钟","w":{"food":-10}},{"t":"不排队，随便吃点","w":{"food":-25}}]},{"id":8,"cat":"🍜 美食偏好","q":"如果搬到新城市，你最想先探索？","opts":[{"t":"菜市场和小馆子","w":{"food":25,"culture":10}},{"t":"商场和连锁餐厅","w":{"shopping":15,"food":5}},{"t":"公园和江边","w":{"nature":20,"greenery":10}},{"t":"博物馆和老街","w":{"culture":25}}]},{"id":9,"cat":"🏛️ 文化历史","q":"你对历史古迹的兴趣程度？","opts":[{"t":"非常感兴趣，愿意专程去看","w":{"culture":30}},{"t":"有兴趣，顺路会去","w":{"culture":10}},{"t":"偶尔打卡","w":{"culture":-5}},{"t":"更喜欢现代建筑和新区","w":{"culture":-25}}]},{"id":10,"cat":"🏛️ 文化历史","q":"周末更愿意去？","opts":[{"t":"博物馆或美术馆","w":{"culture":25}},{"t":"老城区或古街","w":{"culture":20,"food":5}},{"t":"商场或新地标","w":{"shopping":20,"culture":-10}},{"t":"在家或公园","w":{"nature":10,"culture":-10}}]},{"id":11,"cat":"🏛️ 文化历史","q":"选城市时，「有历史感」对你重要吗？","opts":[{"t":"非常重要","w":{"culture":30}},{"t":"比较重要","w":{"culture":15}},{"t":"一般","w":{"culture":-5}},{"t":"不重要，现代感更吸引我","w":{"culture":-25}}]},{"id":12,"cat":"🏛️ 文化历史","q":"你更向往哪种城市气质？","opts":[{"t":"千年古都，处处有故事","w":{"culture":30}},{"t":"文艺小城，安静有腔调","w":{"culture":15,"nature":10}},{"t":"现代都市，节奏明快","w":{"pace":15,"tech":10,"culture":-15}},{"t":"海滨新城，轻松自在","w":{"nature":20,"climate":10,"culture":-10}}]},{"id":13,"cat":"💻 科技机会","q":"你对科技行业的兴趣？","opts":[{"t":"很想进入，机会多","w":{"tech":30,"pace":10}},{"t":"有兴趣，科技让生活方便","w":{"tech":15}},{"t":"一般，只是工具","w":{"tech":-5}},{"t":"更看重传统行业","w":{"tech":-20}}]},{"id":14,"cat":"💻 科技机会","q":"创业氛围对你重要吗？","opts":[{"t":"很重要，想找机会","w":{"tech":25,"pace":10}},{"t":"有一定加分","w":{"tech":10}},{"t":"无所谓","w":{"tech":-5}},{"t":"稳定更重要","w":{"tech":-15,"cost":10}}]},{"id":15,"cat":"💻 科技机会","q":"你换工作的频率更接近？","opts":[{"t":"有机会就动，成长优先","w":{"tech":20,"pace":10}},{"t":"两三年考虑一次","w":{"tech":5}},{"t":"尽量稳定","w":{"tech":-10}},{"t":"一份工作干到退休","w":{"tech":-20}}]},{"id":16,"cat":"💻 科技机会","q":"你对智慧城市和新技术设施的态度？","opts":[{"t":"越智能越好","w":{"tech":25}},{"t":"实用就行","w":{"tech":5}},{"t":"无所谓","w":{"tech":-5}},{"t":"更喜欢传统、慢一点的生活","w":{"tech":-20,"pace":-15}}]},{"id":17,"cat":"🌿 自然环境","q":"自然环境对你选城市有多重要？","opts":[{"t":"最重要之一","w":{"nature":30,"greenery":10}},{"t":"比较重要","w":{"nature":15}},{"t":"一般","w":{"nature":-5}},{"t":"不重要，配套方便更重要","w":{"nature":-25}}]},{"id":18,"cat":"🌿 自然环境","q":"你理想的周末户外是？","opts":[{"t":"爬山、徒步或露营","w":{"nature":30,"pace":-5}},{"t":"海边或湖边散步","w":{"nature":20,"climate":5}},{"t":"城市公园坐坐","w":{"nature":5,"greenery":5}},{"t":"商场或咖啡馆","w":{"shopping":15,"nature":-15}}]},{"id":19,"cat":"🌿 自然环境","q":"城市周边有山有水，对你来说？","opts":[{"t":"非常加分，周末必须能出去","w":{"nature":30}},{"t":"有更好，没有也行","w":{"nature":10}},{"t":"影响不大","w":{"nature":-10}},{"t":"更在意城市本身","w":{"nature":-20}}]},{"id":20,"cat":"🌿 自然环境","q":"你能接受城市离自然远一点吗？","opts":[{"t":"不能，推窗最好见绿","w":{"nature":25,"greenery":15}},{"t":"可以，开车一小时能到就行","w":{"nature":10}},{"t":"无所谓","w":{"nature":-5}},{"t":"可以，我更喜欢城市生活","w":{"nature":-25}}]},{"id":21,"cat":"🌙 夜生活","q":"你对夜生活的热情？","opts":[{"t":"非常喜欢，夜晚才是城市灵魂","w":{"nightlife":30}},{"t":"偶尔出去","w":{"nightlife":10}},{"t":"更喜欢安静的夜晚","w":{"nightlife":-15}},{"t":"早睡早起，不感兴趣","w":{"nightlife":-30}}]},{"id":22,"cat":"🌙 夜生活","q":"理想的周五晚上是？","opts":[{"t":"酒吧、夜市或演出，玩到很晚","w":{"nightlife":30,"food":10}},{"t":"和朋友吃饭聊天","w":{"food":15,"nightlife":10}},{"t":"看电影或散步","w":{"nightlife":-5}},{"t":"在家追剧","w":{"nightlife":-25}}]},{"id":23,"cat":"🌙 夜生活","q":"你介意楼下晚上很热闹吗？","opts":[{"t":"不介意，有烟火气","w":{"nightlife":20,"food":10}},{"t":"偶尔可以","w":{"nightlife":5}},{"t":"最好安静","w":{"nightlife":-15}},{"t":"完全不能接受","w":{"nightlife":-25}}]},{"id":24,"cat":"🌙 夜生活","q":"夜宵对你的意义？","opts":[{"t":"生活必需品","w":{"nightlife":20,"food":20}},{"t":"偶尔吃","w":{"nightlife":5,"food":5}},{"t":"很少吃","w":{"nightlife":-10}},{"t":"从不吃","w":{"nightlife":-20}}]},{"id":25,"cat":"🛍️ 消费购物","q":"你对逛街购物的热情？","opts":[{"t":"非常喜欢","w":{"shopping":30}},{"t":"适度，按需买","w":{"shopping":5}},{"t":"不太热衷","w":{"shopping":-15}},{"t":"极简主义","w":{"shopping":-30}}]},{"id":26,"cat":"🛍️ 消费购物","q":"城市有大型商场，对你来说？","opts":[{"t":"很重要","w":{"shopping":30}},{"t":"有更好","w":{"shopping":10}},{"t":"影响不大","w":{"shopping":-10}},{"t":"没有更好，我不爱逛","w":{"shopping":-25}}]},{"id":27,"cat":"🛍️ 消费购物","q":"你的消费习惯更接近？","opts":[{"t":"喜欢线下逛，享受过程","w":{"shopping":25,"pace":-5}},{"t":"网购为主，方便","w":{"shopping":5,"tech":10}},{"t":"够用就行","w":{"shopping":-15}},{"t":"能省则省","w":{"shopping":-25,"cost":10}}]},{"id":28,"cat":"🛍️ 消费购物","q":"对奢侈品或高端消费的态度？","opts":[{"t":"感兴趣，偶尔犒劳自己","w":{"shopping":25}},{"t":"看看就好","w":{"shopping":5}},{"t":"没什么兴趣","w":{"shopping":-15}},{"t":"完全不感冒","w":{"shopping":-25}}]},{"id":29,"cat":"🌤️ 气候偏好","q":"你最喜欢哪种气候？","opts":[{"t":"温暖湿润，冬天不太冷","w":{"climate":35}},{"t":"四季如春，不冷不热","w":{"climate":25}},{"t":"四季分明，各有味道","w":{"climate":-10}},{"t":"凉爽干燥，夏天不闷","w":{"climate":-25}}]},{"id":30,"cat":"🌤️ 气候偏好","q":"你能接受多冷的冬天？","opts":[{"t":"零下十几度也没问题","w":{"climate":-30}},{"t":"零下几度可以","w":{"climate":-15}},{"t":"最好不低于 0 度","w":{"climate":15}},{"t":"希望冬天也能穿单衣","w":{"climate":30}}]},{"id":31,"cat":"🌤️ 气候偏好","q":"对梅雨和潮湿的接受度？","opts":[{"t":"完全接受","w":{"climate":15}},{"t":"还行","w":{"climate":5}},{"t":"不太喜欢","w":{"climate":-10}},{"t":"非常讨厌潮湿","w":{"climate":-20}}]},{"id":32,"cat":"🌤️ 气候偏好","q":"夏天高温对你来说？","opts":[{"t":"能接受，热就热","w":{"climate":15}},{"t":"有空调就行","w":{"climate":5}},{"t":"不太喜欢太热","w":{"climate":-10}},{"t":"非常怕热，想要凉夏","w":{"climate":-25}}]},{"id":33,"cat":"🏠 居住成本","q":"你愿意为大城市资源承担高房价吗？","opts":[{"t":"愿意，机会值得","w":{"cost":-30}},{"t":"可以接受偏高","w":{"cost":-10}},{"t":"希望性价比高","w":{"cost":20}},{"t":"不想被房贷压垮","w":{"cost":30}}]},{"id":34,"cat":"🏠 居住成本","q":"租房或买房你最看重？","opts":[{"t":"地段，核心区最重要","w":{"cost":-20,"pace":10}},{"t":"通勤和配套","w":{"cost":5,"pace":5}},{"t":"面积，远一点也行","w":{"cost":20}},{"t":"价格，越便宜越好","w":{"cost":30}}]},{"id":35,"cat":"🏠 居住成本","q":"收入一样，你会选？","opts":[{"t":"高成本的大城市","w":{"cost":-30,"pace":15}},{"t":"发展不错的二线","w":{"cost":5}},{"t":"生活舒服的三线","w":{"cost":20,"pace":-15}},{"t":"低成本的慢城市","w":{"cost":30,"pace":-25}}]},{"id":36,"cat":"🏠 居住成本","q":"经济压力对你的生活质量影响大吗？","opts":[{"t":"愿意为好城市承担","w":{"cost":-20}},{"t":"适度压力可以","w":{"cost":-5}},{"t":"希望宽松一点","w":{"cost":15}},{"t":"不想有任何压力","w":{"cost":30}}]},{"id":37,"cat":"🌳 城市绿化","q":"城市绿化对你重要吗？","opts":[{"t":"非常重要，是城市灵魂","w":{"greenery":30}},{"t":"比较重要","w":{"greenery":15}},{"t":"一般","w":{"greenery":-5}},{"t":"无所谓","w":{"greenery":-25}}]},{"id":38,"cat":"🌳 城市绿化","q":"你希望住的地方？","opts":[{"t":"推窗见绿，公园就在楼下","w":{"greenery":30,"nature":10}},{"t":"附近有公园就行","w":{"greenery":15}},{"t":"绿化一般也能接受","w":{"greenery":-5}},{"t":"更看重地段和配套","w":{"greenery":-20,"shopping":10}}]},{"id":39,"cat":"🌳 城市绿化","q":"空气质量对你选城市的影响？","opts":[{"t":"非常重要，空气差直接排除","w":{"greenery":25,"nature":10}},{"t":"比较重要","w":{"greenery":10}},{"t":"一般","w":{"greenery":-5}},{"t":"工作机会优先","w":{"greenery":-20,"tech":10}}]},{"id":40,"cat":"🌳 城市绿化","q":"你愿意为更好的环境接受更低收入吗？","opts":[{"t":"愿意，生活质量第一","w":{"greenery":25,"cost":5}},{"t":"愿意牺牲一点","w":{"greenery":10}},{"t":"不太愿意","w":{"greenery":-10}},{"t":"收入优先","w":{"greenery":-25,"tech":10}}]}],"results":[{"id":"beijing","name":"北京","region":"北京","group":"一线搞钱组","tags":["文化型","机会型","历史型"],"kw":["古都","资源密集","四季分明"],"desc":"故宫、胡同与国贸并肩而立，资源密度几乎没有对手。适合把事业和眼界放在第一位、也愿意为机会承担成本的人。","p":{"pace":90,"food":75,"culture":100,"tech":95,"nature":30,"nightlife":70,"shopping":90,"climate":30,"cost":8,"greenery":40}},{"id":"shanghai","name":"上海","region":"上海","group":"一线搞钱组","tags":["国际型","商业型","精致型"],"kw":["外滩","商业","梧桐区"],"desc":"外滩的霓虹与梧桐区的小马路共享同一座城。规则清晰、商业成熟，适合追求效率与精致生活的人。","p":{"pace":95,"food":80,"culture":70,"tech":92,"nature":20,"nightlife":90,"shopping":100,"climate":55,"cost":6,"greenery":50}},{"id":"shenzhen","name":"深圳","region":"广东","group":"一线搞钱组","tags":["科技型","创业型","移民型"],"kw":["科技","年轻","速度"],"desc":"没有太多历史包袱，整座城市像一台持续加速的机器。适合年轻、想拼、愿意用时间换成长的人。","p":{"pace":100,"food":70,"culture":20,"tech":100,"nature":40,"nightlife":80,"shopping":85,"climate":78,"cost":10,"greenery":65}},{"id":"guangzhou","name":"广州","region":"广东","group":"一线搞钱组","tags":["美食型","商贸型","烟火型"],"kw":["早茶","骑楼","烟火气"],"desc":"早茶、骑楼和城中村构成最有烟火气的日常。机会不少，但生活节奏没那么紧绷，适合既要事业也要生活的人。","p":{"pace":82,"food":100,"culture":78,"tech":75,"nature":45,"nightlife":85,"shopping":85,"climate":82,"cost":25,"greenery":65}},{"id":"hangzhou","name":"杭州","region":"浙江","group":"新一线均衡组","tags":["数字型","文艺型","湖山型"],"kw":["西湖","互联网","江南"],"desc":"西湖的柔和中藏着完整的数字经济产业链。适合既想要湖山，又不想离开互联网机会的人。","p":{"pace":70,"food":75,"culture":85,"tech":90,"nature":70,"nightlife":60,"shopping":85,"climate":60,"cost":28,"greenery":82}},{"id":"chengdu","name":"成都","region":"四川","group":"新一线均衡组","tags":["松弛型","美食型","社交型"],"kw":["火锅","茶馆","巴适"],"desc":"茶馆、火锅和慢悠悠的街巷，把松弛感写进了城市基因。适合不想内卷、重视生活质感的人。","p":{"pace":30,"food":98,"culture":80,"tech":70,"nature":55,"nightlife":82,"shopping":75,"climate":62,"cost":50,"greenery":70}},{"id":"wuhan","name":"武汉","region":"湖北","group":"新一线均衡组","tags":["烟火型","枢纽型","大学城"],"kw":["长江","热干面","高校"],"desc":"两江交汇、大学密集，既有江湖气也有烟火气。适合想要中部机会、又不想生活太贵的人。","p":{"pace":72,"food":88,"culture":75,"tech":72,"nature":55,"nightlife":72,"shopping":72,"climate":55,"cost":55,"greenery":62}},{"id":"nanjing","name":"南京","region":"江苏","group":"新一线均衡组","tags":["人文型","均衡型","古都型"],"kw":["六朝","高校","梧桐"],"desc":"六朝古都的底子加上扎实的高校和产业。城市气质内敛，适合重视人文与教育、追求均衡的人。","p":{"pace":65,"food":75,"culture":92,"tech":72,"nature":60,"nightlife":62,"shopping":75,"climate":52,"cost":38,"greenery":72}},{"id":"chongqing","name":"重庆","region":"重庆","group":"新一线均衡组","tags":["热辣型","立体型","夜游型"],"kw":["山城","火锅","夜景"],"desc":"立体山城、轻轨穿楼，夜晚比白天更热闹。适合喜欢强刺激、重口味和市井烟火的人。","p":{"pace":62,"food":95,"culture":65,"tech":62,"nature":65,"nightlife":90,"shopping":72,"climate":58,"cost":55,"greenery":60}},{"id":"suzhou","name":"苏州","region":"江苏","group":"新一线均衡组","tags":["园林型","制造型","精致型"],"kw":["园林","工业园","江南"],"desc":"园林与工业园区共存，古典和制造都很强。适合想要江南生活、又需要稳定产业机会的人。","p":{"pace":68,"food":78,"culture":85,"tech":80,"nature":58,"nightlife":58,"shopping":80,"climate":58,"cost":35,"greenery":75}},{"id":"xian","name":"西安","region":"陕西","group":"新一线均衡组","tags":["古都型","美食型","硬核型"],"kw":["城墙","兵马俑","面食"],"desc":"城墙、碑林和硬核的西北风味。历史资源顶级，生活成本相对友好，适合古都控和务实派。","p":{"pace":58,"food":85,"culture":98,"tech":68,"nature":45,"nightlife":70,"shopping":70,"climate":42,"cost":60,"greenery":58}},{"id":"changsha","name":"长沙","region":"湖南","group":"新一线均衡组","tags":["娱乐型","夜行型","热辣型"],"kw":["夜宵","娱乐","房价友好"],"desc":"娱乐、夜宵和房价友好是它的三张牌。适合年轻、爱热闹、想把钱花在生活而不是房贷上的人。","p":{"pace":55,"food":92,"culture":60,"tech":58,"nature":50,"nightlife":95,"shopping":70,"climate":60,"cost":62,"greenery":58}},{"id":"hefei","name":"合肥","region":"安徽","group":"科创制造组","tags":["科创型","黑马型","务实型"],"kw":["科创","产业链","成长"],"desc":"从低调省会变成科创黑马，产业链完整。适合看重成长空间、又不想挤一线的人。","p":{"pace":72,"food":70,"culture":55,"tech":85,"nature":45,"nightlife":55,"shopping":62,"climate":55,"cost":57,"greenery":60}},{"id":"dongguan","name":"东莞","region":"广东","group":"科创制造组","tags":["制造型","移民型","务实型"],"kw":["制造","外贸","珠三角"],"desc":"制造业底盘扎实，城市年轻、务实。适合做实业、做外贸，或者想用较低成本留在珠三角的人。","p":{"pace":78,"food":75,"culture":40,"tech":75,"nature":40,"nightlife":65,"shopping":68,"climate":78,"cost":45,"greenery":55}},{"id":"foshan","name":"佛山","region":"广东","group":"科创制造组","tags":["制造型","美食型","功夫型"],"kw":["家电","顺德菜","武术"],"desc":"武术、家电和顺德美食，市井又硬核。适合重视手艺、制造业和一日三餐的人。","p":{"pace":70,"food":88,"culture":65,"tech":68,"nature":45,"nightlife":62,"shopping":70,"climate":78,"cost":42,"greenery":58}},{"id":"wuxi","name":"无锡","region":"江苏","group":"科创制造组","tags":["工商型","湖居型","精致型"],"kw":["太湖","工商","低调"],"desc":"太湖边上的工商名城，富庶但低调。适合想要江南环境、又不想生活节奏太快的人。","p":{"pace":65,"food":75,"culture":72,"tech":70,"nature":62,"nightlife":55,"shopping":70,"climate":57,"cost":48,"greenery":68}},{"id":"ningbo","name":"宁波","region":"浙江","group":"科创制造组","tags":["港口型","制造型","低调型"],"kw":["港口","民营","务实"],"desc":"港口和民营经济撑起一座低调的富城。适合做贸易、制造业，喜欢务实不张扬的人。","p":{"pace":68,"food":78,"culture":65,"tech":72,"nature":60,"nightlife":55,"shopping":70,"climate":60,"cost":40,"greenery":65}},{"id":"changzhou","name":"常州","region":"江苏","group":"科创制造组","tags":["新能源型","运河型","务实型"],"kw":["新能源","运河","工程师"],"desc":"新能源产业链完整，城市干净、节奏适中。适合工程师气质、追求稳定成长的人。","p":{"pace":66,"food":70,"culture":65,"tech":72,"nature":55,"nightlife":52,"shopping":65,"climate":56,"cost":55,"greenery":60}},{"id":"luoyang","name":"洛阳","region":"河南","group":"古都人文组","tags":["古都型","山水型","烟火型"],"kw":["石窟","牡丹","古都"],"desc":"十三朝古都，石窟与牡丹是城市名片。适合历史爱好者，也适合想用较低成本生活的人。","p":{"pace":50,"food":80,"culture":95,"tech":50,"nature":55,"nightlife":60,"shopping":60,"climate":45,"cost":68,"greenery":58}},{"id":"kaifeng","name":"开封","region":"河南","group":"古都人文组","tags":["宋韵型","夜市型","慢游型"],"kw":["宋文化","夜市","小吃"],"desc":"宋文化、夜市和小吃，把古都过成了慢生活。适合喜欢市井烟火、不追求高强度的人。","p":{"pace":45,"food":85,"culture":90,"tech":40,"nature":45,"nightlife":62,"shopping":55,"climate":48,"cost":70,"greenery":55}},{"id":"shaoxing","name":"绍兴","region":"浙江","group":"古都人文组","tags":["水乡型","文人型","慢游型"],"kw":["水乡","黄酒","文人"],"desc":"水乡、黄酒和文人故里，城市尺度不大。适合喜欢慢走、读书、过小日子的江南爱好者。","p":{"pace":45,"food":78,"culture":88,"tech":55,"nature":68,"nightlife":48,"shopping":58,"climate":62,"cost":60,"greenery":72}},{"id":"yangzhou","name":"扬州","region":"江苏","group":"古都人文组","tags":["早茶型","园林型","慢游型"],"kw":["早茶","园林","运河"],"desc":"早茶、园林和运河，生活讲究一个慢字。适合退休感生活、重视饮食和舒适度的人。","p":{"pace":42,"food":88,"culture":85,"tech":48,"nature":62,"nightlife":58,"shopping":58,"climate":60,"cost":62,"greenery":70}},{"id":"quanzhou","name":"泉州","region":"福建","group":"古都人文组","tags":["海丝型","闽南型","美食型"],"kw":["海丝","闽南","海鲜"],"desc":"海上丝路的起点，闽南文化浓得化不开。适合喜欢宗教古迹、海鲜和市井生活的人。","p":{"pace":52,"food":88,"culture":85,"tech":55,"nature":68,"nightlife":62,"shopping":62,"climate":76,"cost":58,"greenery":65}},{"id":"datong","name":"大同","region":"山西","group":"古都人文组","tags":["石窟型","古都型","清凉型"],"kw":["云冈","古城","凉爽"],"desc":"云冈石窟和古城墙，夏天凉爽。适合历史与古建爱好者，能接受北方干燥气候的人。","p":{"pace":42,"food":72,"culture":88,"tech":38,"nature":60,"nightlife":45,"shopping":50,"climate":28,"cost":68,"greenery":52}},{"id":"xiamen","name":"厦门","region":"福建","group":"山海宜居组","tags":["海岛型","文艺型","宜居型"],"kw":["海岛","文艺","宜居"],"desc":"海岛、文艺和相对成熟的城市管理。适合想要海滨生活、又不想完全脱离城市便利的人。","p":{"pace":55,"food":80,"culture":65,"tech":62,"nature":80,"nightlife":65,"shopping":70,"climate":78,"cost":38,"greenery":78}},{"id":"dali","name":"大理","region":"云南","group":"山海宜居组","tags":["松弛型","山水型","文艺型"],"kw":["苍山洱海","慢生活","民宿"],"desc":"苍山洱海之间，时间被拉长。适合短暂逃离内卷、追求自然与松弛的人。","p":{"pace":20,"food":65,"culture":60,"tech":30,"nature":88,"nightlife":48,"shopping":50,"climate":70,"cost":65,"greenery":85}},{"id":"kunming","name":"昆明","region":"云南","group":"山海宜居组","tags":["春城型","松弛型","自然型"],"kw":["春城","鲜花","慢生活"],"desc":"四季如春，鲜花和米线都很便宜。适合怕冷、重视气候和慢生活的人。","p":{"pace":35,"food":78,"culture":55,"tech":45,"nature":82,"nightlife":50,"shopping":58,"climate":88,"cost":65,"greenery":85}},{"id":"zhuhai","name":"珠海","region":"广东","group":"山海宜居组","tags":["海滨型","宜居型","松弛型"],"kw":["海岸线","干净","宜居"],"desc":"海岸线长、城市干净，节奏不紧。适合想要海滨宜居、又靠近珠三角机会的人。","p":{"pace":48,"food":75,"culture":45,"tech":58,"nature":85,"nightlife":55,"shopping":60,"climate":80,"cost":40,"greenery":85}},{"id":"weihai","name":"威海","region":"山东","group":"山海宜居组","tags":["海滨型","安静型","精致型"],"kw":["干净","安静","海鲜"],"desc":"干净、安静、海鲜便宜的海滨小城。适合喜欢清静、对热闹需求不高的人。","p":{"pace":32,"food":75,"culture":50,"tech":42,"nature":88,"nightlife":38,"shopping":50,"climate":48,"cost":60,"greenery":82}},{"id":"huzhou","name":"湖州","region":"浙江","group":"山海宜居组","tags":["山水型","民宿型","松弛型"],"kw":["莫干山","太湖","民宿"],"desc":"莫干山、太湖和江南水乡，民宿经济发达。适合想要山水、又不远离长三角的人。","p":{"pace":32,"food":68,"culture":68,"tech":48,"nature":85,"nightlife":38,"shopping":52,"climate":62,"cost":58,"greenery":88}},{"id":"guilin","name":"桂林","region":"广西","group":"山海宜居组","tags":["山水型","慢游型","自然型"],"kw":["喀斯特","漓江","山水"],"desc":"喀斯特山水和漓江，风景是城市本身。适合自然控、慢游派，能接受产业机会有限的人。","p":{"pace":35,"food":70,"culture":55,"tech":38,"nature":92,"nightlife":50,"shopping":50,"climate":72,"cost":68,"greenery":85}},{"id":"sanya","name":"三亚","region":"海南","group":"海滨度假组","tags":["海岛型","度假型","温暖型"],"kw":["阳光","海浪","度假"],"desc":"阳光、海浪和成熟的度假配套。适合怕冷、想躺平、愿意为气候买单的人。","p":{"pace":30,"food":72,"culture":30,"tech":38,"nature":88,"nightlife":62,"shopping":60,"climate":90,"cost":30,"greenery":82}},{"id":"beihai","name":"北海","region":"广西","group":"海滨度假组","tags":["海滨型","平价型","慢游型"],"kw":["银滩","老街","低成本"],"desc":"银滩、老街和低廉的生活成本。适合预算有限、想要海滨慢生活的人。","p":{"pace":30,"food":78,"culture":42,"tech":35,"nature":85,"nightlife":55,"shopping":48,"climate":84,"cost":68,"greenery":80}},{"id":"dalian","name":"大连","region":"辽宁","group":"海滨度假组","tags":["海滨型","北方型","清爽型"],"kw":["广场","海岸","夏天"],"desc":"北方海滨城市，广场、海岸线和清爽的夏天。适合喜欢海、又适应北方气候的人。","p":{"pace":52,"food":78,"culture":55,"tech":58,"nature":80,"nightlife":62,"shopping":68,"climate":42,"cost":55,"greenery":72}},{"id":"qingdao","name":"青岛","region":"山东","group":"海滨度假组","tags":["海滨型","啤酒型","热闹型"],"kw":["红瓦","啤酒","海鲜"],"desc":"红瓦绿树、啤酒和海鲜，北方最像度假城市的地方。适合爱海、爱喝、爱热闹的人。","p":{"pace":58,"food":82,"culture":62,"tech":62,"nature":82,"nightlife":60,"shopping":68,"climate":50,"cost":50,"greenery":70}},{"id":"tianjin","name":"天津","region":"天津","group":"北方烟火组","tags":["市井型","曲艺型","慢热型"],"kw":["相声","洋楼","煎饼"],"desc":"相声、煎饼果子和五大道的洋楼。城市松弛、生活成本不高，适合不紧不慢的市井派。","p":{"pace":55,"food":82,"culture":80,"tech":58,"nature":40,"nightlife":62,"shopping":70,"climate":38,"cost":58,"greenery":55}},{"id":"harbin","name":"哈尔滨","region":"黑龙江","group":"北方烟火组","tags":["冰雪型","欧陆型","豪爽型"],"kw":["冰雪","欧式","豪爽"],"desc":"冰雪、欧陆建筑和豪爽的东北气质。适合不怕冷、喜欢冰雪和重口味的人。","p":{"pace":50,"food":78,"culture":68,"tech":48,"nature":60,"nightlife":65,"shopping":62,"climate":15,"cost":62,"greenery":60}},{"id":"shenyang","name":"沈阳","region":"辽宁","group":"北方烟火组","tags":["工业型","烧烤型","豪爽型"],"kw":["工业","烧烤","直爽"],"desc":"工业底子、烧烤和直来直去的性格。生活成本低，适合喜欢北方烟火气的人。","p":{"pace":55,"food":80,"culture":65,"tech":55,"nature":45,"nightlife":65,"shopping":65,"climate":25,"cost":65,"greenery":55}},{"id":"guiyang","name":"贵阳","region":"贵州","group":"西部风光组","tags":["避暑型","山城型","大数据"],"kw":["避暑","山城","大数据"],"desc":"山城、避暑和大数据产业。夏天舒服，生活成本不高，适合怕热、想要自然的人。","p":{"pace":45,"food":78,"culture":50,"tech":58,"nature":80,"nightlife":58,"shopping":55,"climate":70,"cost":65,"greenery":85}},{"id":"lhasa","name":"拉萨","region":"西藏","group":"西部风光组","tags":["高原型","信仰型","纯净型"],"kw":["高原","寺庙","星空"],"desc":"高原、寺庙和极致的天空。适合对自然与信仰有向往、能接受高海拔和慢节奏的人。","p":{"pace":25,"food":60,"culture":85,"tech":30,"nature":90,"nightlife":40,"shopping":40,"climate":30,"cost":55,"greenery":65}},{"id":"urumqi","name":"乌鲁木齐","region":"新疆","group":"西部风光组","tags":["西域型","瓜果型","广阔型"],"kw":["西域","瓜果","天山"],"desc":"西域风情、瓜果和辽阔的天山。适合喜欢异域感、能接受距离和干燥气候的人。","p":{"pace":50,"food":80,"culture":50,"tech":45,"nature":70,"nightlife":58,"shopping":55,"climate":35,"cost":62,"greenery":50}},{"id":"hohhot","name":"呼和浩特","region":"内蒙古","group":"西部风光组","tags":["草原型","乳都型","北方型"],"kw":["草原","乳制品","开阔"],"desc":"草原门户、乳制品和北方小城的松弛。适合喜欢开阔、安静和慢生活的人。","p":{"pace":45,"food":75,"culture":55,"tech":40,"nature":72,"nightlife":48,"shopping":50,"climate":20,"cost":65,"greenery":48}},{"id":"zhengzhou","name":"郑州","region":"河南","group":"新一线均衡组","tags":["枢纽型","务实型","中原型"],"kw":["米字高铁","中原","烟火气"],"desc":"米字形高铁把全国拉到家门口，城市务实、机会不少。适合想要区域中心资源、又不想承担一线成本的人。","p":{"pace":75,"food":80,"culture":60,"tech":62,"nature":35,"nightlife":65,"shopping":68,"climate":48,"cost":60,"greenery":50}},{"id":"jinan","name":"济南","region":"山东","group":"新一线均衡组","tags":["泉城型","均衡型","北方型"],"kw":["趵突泉","大明湖","鲁菜"],"desc":"泉水、大明湖和扎实的省会资源。节奏不快，生活成本适中，适合想要北方城市确定性的人。","p":{"pace":60,"food":78,"culture":72,"tech":62,"nature":62,"nightlife":60,"shopping":70,"climate":42,"cost":55,"greenery":68}},{"id":"fuzhou","name":"福州","region":"福建","group":"新一线均衡组","tags":["榕城型","温泉型","宜居型"],"kw":["榕树","温泉","闽菜"],"desc":"榕树、温泉和闽江穿城而过。气候温润、节奏适中，适合想要省会便利又偏爱慢一点的人。","p":{"pace":60,"food":82,"culture":72,"tech":65,"nature":72,"nightlife":60,"shopping":68,"climate":78,"cost":45,"greenery":78}},{"id":"nanchang","name":"南昌","region":"江西","group":"新一线均衡组","tags":["烟火型","务实型","赣鄱型"],"kw":["赣江","拌粉","瓦罐汤"],"desc":"赣江穿城，拌粉和瓦罐汤是日常。生活成本友好，适合想要省会机会、又不想太卷的人。","p":{"pace":60,"food":80,"culture":68,"tech":58,"nature":58,"nightlife":65,"shopping":60,"climate":65,"cost":65,"greenery":62}},{"id":"taiyuan","name":"太原","region":"山西","group":"北方烟火组","tags":["晋韵型","面食型","北方型"],"kw":["晋祠","醋","面食"],"desc":"晋祠、醋香和扎实的北方生活。城市不张扬，成本不高，适合喜欢面食和慢一点节奏的人。","p":{"pace":52,"food":76,"culture":78,"tech":48,"nature":38,"nightlife":52,"shopping":58,"climate":30,"cost":62,"greenery":42}},{"id":"shijiazhuang","name":"石家庄","region":"河北","group":"北方烟火组","tags":["务实型","交通型","北方型"],"kw":["铁路","医药","平原"],"desc":"火车拉来的城市，交通和医药产业扎实。生活成本低，适合务实、不追求城市光环的人。","p":{"pace":65,"food":72,"culture":55,"tech":55,"nature":35,"nightlife":58,"shopping":62,"climate":32,"cost":62,"greenery":40}},{"id":"changchun","name":"长春","region":"吉林","group":"北方烟火组","tags":["汽车型","电影型","北方型"],"kw":["汽车","电影","冰雪"],"desc":"汽车和电影是城市底子，夏天舒服、冬天漫长。适合能接受东北气候、看重稳定产业的人。","p":{"pace":50,"food":72,"culture":58,"tech":55,"nature":55,"nightlife":50,"shopping":58,"climate":22,"cost":68,"greenery":62}},{"id":"lanzhou","name":"兰州","region":"甘肃","group":"西部风光组","tags":["黄河型","面食型","西北型"],"kw":["黄河","牛肉面","西北"],"desc":"黄河穿城，牛肉面是城市名片。生活成本低，适合喜欢西北直爽气质和面食的人。","p":{"pace":55,"food":84,"culture":52,"tech":42,"nature":58,"nightlife":55,"shopping":52,"climate":40,"cost":70,"greenery":45}},{"id":"xining","name":"西宁","region":"青海","group":"西部风光组","tags":["夏都型","高原型","清凉型"],"kw":["夏都","青海湖","高原"],"desc":"夏天凉爽，去青海湖和祁连山都方便。适合怕热、喜欢高原和安静生活的人。","p":{"pace":40,"food":70,"culture":50,"tech":35,"nature":78,"nightlife":42,"shopping":46,"climate":32,"cost":68,"greenery":62}},{"id":"yinchuan","name":"银川","region":"宁夏","group":"西部风光组","tags":["塞上型","葡萄酒型","安静型"],"kw":["塞上江南","葡萄酒","贺兰山"],"desc":"贺兰山下的塞上江南，葡萄酒和羊肉都出名。城市安静、成本不高，适合想要开阔感的人。","p":{"pace":45,"food":75,"culture":50,"tech":42,"nature":66,"nightlife":45,"shopping":48,"climate":38,"cost":68,"greenery":55}},{"id":"haikou","name":"海口","region":"海南","group":"海滨度假组","tags":["椰城型","温暖型","慢生活"],"kw":["椰风","骑楼","老爸茶"],"desc":"椰风、骑楼和老爸茶，生活节奏很慢。适合怕冷、想在海边过日常而不是只度假的人。","p":{"pace":40,"food":82,"culture":45,"tech":50,"nature":82,"nightlife":62,"shopping":62,"climate":88,"cost":45,"greenery":85}},{"id":"nanning","name":"南宁","region":"广西","group":"山海宜居组","tags":["绿城型","米粉型","松弛型"],"kw":["绿城","米粉","亚热带"],"desc":"满城绿意，米粉和夜市撑起日常。气候温暖、成本友好，适合喜欢松弛感的人。","p":{"pace":45,"food":82,"culture":48,"tech":52,"nature":75,"nightlife":68,"shopping":62,"climate":84,"cost":62,"greenery":85}},{"id":"nantong","name":"南通","region":"江苏","group":"科创制造组","tags":["江海型","制造型","务实型"],"kw":["江海","船舶","家纺"],"desc":"江海交汇，船舶、家纺等制造业扎实。靠上海不远，适合想要产业机会但生活别太挤的人。","p":{"pace":55,"food":72,"culture":58,"tech":62,"nature":58,"nightlife":50,"shopping":62,"climate":55,"cost":52,"greenery":62}},{"id":"xuzhou","name":"徐州","region":"江苏","group":"古都人文组","tags":["汉韵型","枢纽型","北方型"],"kw":["汉文化","云龙湖","交通"],"desc":"汉文化发源地之一，交通枢纽地位强。城市有北方气质，适合喜欢历史和实在生活的人。","p":{"pace":55,"food":78,"culture":82,"tech":52,"nature":50,"nightlife":58,"shopping":60,"climate":40,"cost":60,"greenery":55}},{"id":"wenzhou","name":"温州","region":"浙江","group":"科创制造组","tags":["民营型","商贸型","山海型"],"kw":["民营经济","山海","经商"],"desc":"民营经济活跃，山海资源也不差。适合想做生意、能接受一定竞争强度的人。","p":{"pace":72,"food":78,"culture":58,"tech":65,"nature":68,"nightlife":60,"shopping":68,"climate":65,"cost":50,"greenery":68}},{"id":"jiaxing","name":"嘉兴","region":"浙江","group":"科创制造组","tags":["水乡型","近沪型","务实型"],"kw":["南湖","水乡","长三角"],"desc":"南湖、水乡和紧邻上海的位置。生活成本比一线低，适合想要长三角便利又不想太挤的人。","p":{"pace":58,"food":74,"culture":72,"tech":62,"nature":68,"nightlife":52,"shopping":60,"climate":60,"cost":55,"greenery":72}},{"id":"jinhua","name":"金华","region":"浙江","group":"科创制造组","tags":["商贸型","火腿型","务实型"],"kw":["义乌","火腿","商贸"],"desc":"义乌市场带动的商贸城市，火腿也出名。适合做小商品、电商，喜欢务实经商氛围的人。","p":{"pace":55,"food":78,"culture":70,"tech":62,"nature":62,"nightlife":52,"shopping":68,"climate":60,"cost":55,"greenery":65}},{"id":"taizhou","name":"台州","region":"浙江","group":"科创制造组","tags":["制造型","山海型","硬核型"],"kw":["民营制造","山海","硬核"],"desc":"民营制造底子硬，靠山面海。适合做实业、喜欢直来直去办事风格的人。","p":{"pace":68,"food":76,"culture":62,"tech":62,"nature":72,"nightlife":52,"shopping":62,"climate":65,"cost":52,"greenery":68}},{"id":"yantai","name":"烟台","region":"山东","group":"海滨度假组","tags":["海滨型","葡萄酒型","慢生活"],"kw":["葡萄酒","海岸","苹果"],"desc":"葡萄酒、苹果和漫长的海岸线。气候比青岛更温和一点，适合喜欢海滨慢生活的人。","p":{"pace":40,"food":82,"culture":58,"tech":45,"nature":82,"nightlife":50,"shopping":58,"climate":42,"cost":60,"greenery":70}},{"id":"weifang","name":"潍坊","region":"山东","group":"科创制造组","tags":["制造型","风筝型","务实型"],"kw":["风筝","制造业","农业"],"desc":"风筝之都，制造业和农业都扎实。生活成本不高，适合务实、喜欢北方小日子的人。","p":{"pace":55,"food":75,"culture":72,"tech":55,"nature":45,"nightlife":48,"shopping":55,"climate":35,"cost":65,"greenery":45}},{"id":"zhongshan","name":"中山","region":"广东","group":"科创制造组","tags":["制造型","侨乡型","宜居型"],"kw":["制造业","侨乡","宜居"],"desc":"制造业扎实、侨乡文化浓，城市尺度不大。适合想留在珠三角、又不想太拥挤的人。","p":{"pace":60,"food":78,"culture":62,"tech":60,"nature":58,"nightlife":55,"shopping":62,"climate":80,"cost":48,"greenery":68}},{"id":"huizhou","name":"惠州","region":"广东","group":"山海宜居组","tags":["海滨型","宜居型","临深型"],"kw":["海岸线","西湖","临深"],"desc":"有海岸线也有城市西湖，离深圳不远。适合想要海滨生活、又需要珠三角工作机会的人。","p":{"pace":55,"food":75,"culture":55,"tech":62,"nature":80,"nightlife":55,"shopping":60,"climate":80,"cost":50,"greenery":78}},{"id":"lijiang","name":"丽江","region":"云南","group":"山海宜居组","tags":["古城型","慢生活","出片型"],"kw":["古城","雪山","慢生活"],"desc":"古城、雪山和慢到发懒的时光。适合想短暂离开城市节奏、追求自然和拍照的人。","p":{"pace":22,"food":68,"culture":65,"tech":30,"nature":88,"nightlife":58,"shopping":46,"climate":66,"cost":58,"greenery":80}},{"id":"jingdezhen","name":"景德镇","region":"江西","group":"古都人文组","tags":["瓷都型","手作型","文艺型"],"kw":["陶瓷","古窑","手作"],"desc":"千年瓷都，手作和文艺气息浓。城市不大，适合喜欢陶瓷、慢生活和创作氛围的人。","p":{"pace":30,"food":68,"culture":92,"tech":42,"nature":68,"nightlife":42,"shopping":50,"climate":60,"cost":65,"greenery":72}},{"id":"zunyi","name":"遵义","region":"贵州","group":"西部风光组","tags":["红色文化","山城型","麻辣型"],"kw":["茅台","赤水","山城"],"desc":"赤水河谷、茅台酒和红色记忆。气候湿润、生活成本低，适合喜欢山城和重口味的人。","p":{"pace":45,"food":82,"culture":62,"tech":42,"nature":75,"nightlife":55,"shopping":50,"climate":66,"cost":68,"greenery":80}},{"id":"liuzhou","name":"柳州","region":"广西","group":"西部风光组","tags":["螺蛳粉型","工业型","山水型"],"kw":["螺蛳粉","工业","喀斯特"],"desc":"螺蛳粉的故乡，工业底子加喀斯特山水。适合重口味爱好者，和想看山水又不想太贵的人。","p":{"pace":52,"food":90,"culture":55,"tech":52,"nature":72,"nightlife":62,"shopping":55,"climate":76,"cost":65,"greenery":78}},{"id":"yichang","name":"宜昌","region":"湖北","group":"山海宜居组","tags":["三峡型","山水型","慢生活"],"kw":["三峡","长江","山水"],"desc":"三峡门户，长江和峡谷风光是日常。城市不大、节奏慢，适合喜欢山水和江边生活的人。","p":{"pace":42,"food":76,"culture":62,"tech":45,"nature":85,"nightlife":50,"shopping":52,"climate":62,"cost":65,"greenery":80}},{"id":"xiangyang","name":"襄阳","region":"湖北","group":"古都人文组","tags":["古城型","三国型","牛肉面"],"kw":["古城","三国","牛肉面"],"desc":"三国故事和古城墙，牛肉面是早餐标配。生活成本低，适合喜欢历史和慢节奏的人。","p":{"pace":48,"food":80,"culture":82,"tech":45,"nature":58,"nightlife":52,"shopping":52,"climate":52,"cost":68,"greenery":58}},{"id":"mianyang","name":"绵阳","region":"四川","group":"科创制造组","tags":["科技城","慢生活","川北型"],"kw":["科技城","米粉","川北"],"desc":"中国科技城，科研底子强，生活节奏却慢。适合做技术、又不想卷在一线的人。","p":{"pace":45,"food":80,"culture":65,"tech":78,"nature":68,"nightlife":52,"shopping":55,"climate":62,"cost":65,"greenery":68}},{"id":"leshan","name":"乐山","region":"四川","group":"山海宜居组","tags":["大佛型","美食型","山水型"],"kw":["乐山大佛","峨眉山","小吃"],"desc":"乐山大佛和峨眉山就在旁边，小吃密度极高。适合喜欢山水、美食和慢生活的人。","p":{"pace":30,"food":85,"culture":82,"tech":38,"nature":85,"nightlife":52,"shopping":50,"climate":65,"cost":68,"greenery":80}},{"id":"qinhuangdao","name":"秦皇岛","region":"河北","group":"海滨度假组","tags":["海滨型","避暑型","安静型"],"kw":["北戴河","长城入海","避暑"],"desc":"北戴河、长城入海和凉爽的夏天。适合想在北京周边找一片海、又喜欢安静的人。","p":{"pace":35,"food":72,"culture":55,"tech":40,"nature":85,"nightlife":45,"shopping":52,"climate":42,"cost":62,"greenery":70}},{"id":"shantou","name":"汕头","region":"广东","group":"海滨度假组","tags":["潮汕型","美食型","海滨型"],"kw":["潮汕菜","牛肉丸","海岸"],"desc":"潮汕文化腹地，牛肉丸和海鲜都极强。适合为了吃愿意留下、喜欢市井和海风的人。","p":{"pace":52,"food":92,"culture":65,"tech":45,"nature":70,"nightlife":62,"shopping":55,"climate":82,"cost":60,"greenery":65}},{"id":"zhanjiang","name":"湛江","region":"广东","group":"海滨度假组","tags":["海滨型","海鲜型","慢生活"],"kw":["海鲜","海岸","热带"],"desc":"漫长的海岸线和便宜的海鲜。城市节奏慢、成本低，适合喜欢海和松弛生活的人。","p":{"pace":42,"food":82,"culture":45,"tech":40,"nature":80,"nightlife":55,"shopping":50,"climate":84,"cost":62,"greenery":72}},{"id":"lianyungang","name":"连云港","region":"江苏","group":"海滨度假组","tags":["海滨型","山海型","安静型"],"kw":["花果山","海岸","港口"],"desc":"山海相连，花果山和海岸线都在。生活成本不高，适合喜欢安静海滨小城的人。","p":{"pace":45,"food":76,"culture":55,"tech":45,"nature":78,"nightlife":48,"shopping":50,"climate":50,"cost":65,"greenery":68}},{"id":"rizhao","name":"日照","region":"山东","group":"海滨度假组","tags":["海滨型","阳光型","慢生活"],"kw":["阳光海岸","沙滩","绿茶"],"desc":"阳光、沙滩和绿茶，北方少见的松弛海滨小城。适合喜欢海、又不想太热闹的人。","p":{"pace":35,"food":76,"culture":45,"tech":42,"nature":85,"nightlife":45,"shopping":48,"climate":45,"cost":65,"greenery":72}},{"id":"baotou","name":"包头","region":"内蒙古","group":"西部风光组","tags":["工业型","草原型","北方型"],"kw":["稀土","草原","工业"],"desc":"稀土和重工业撑起城市，往北就是草原。生活成本低，适合喜欢北方开阔感的人。","p":{"pace":50,"food":74,"culture":50,"tech":55,"nature":62,"nightlife":45,"shopping":48,"climate":18,"cost":68,"greenery":38}},{"id":"tangshan","name":"唐山","region":"河北","group":"北方烟火组","tags":["工业型","沿海型","务实型"],"kw":["重工业","唐山话","沿海"],"desc":"重工业底子厚，也靠海。城市务实、成本不高，适合喜欢北方工业城市烟火气的人。","p":{"pace":60,"food":76,"culture":58,"tech":55,"nature":45,"nightlife":52,"shopping":55,"climate":30,"cost":62,"greenery":42}},{"id":"baoding","name":"保定","region":"河北","group":"北方烟火组","tags":["直隶型","历史型","北方型"],"kw":["直隶总督署","驴肉火烧","古城"],"desc":"直隶总督署和驴肉火烧，历史底子不薄。生活成本低，适合喜欢北方古城慢节奏的人。","p":{"pace":50,"food":76,"culture":78,"tech":48,"nature":42,"nightlife":50,"shopping":52,"climate":32,"cost":65,"greenery":45}}]}</script>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+(function () {
+  'use strict';
+
+  var W = 750;
+  var H = 1320;
+
+  function font(size, weight) {
+    return (weight || 600) + ' ' + size + 'px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    var radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxWidth, maxLines) {
+    var chars = String(text || '').split('');
+    var lines = [];
+    var line = '';
+    var consumed = 0;
+
+    for (var i = 0; i < chars.length; i += 1) {
+      var next = line + chars[i];
+      if (ctx.measureText(next).width > maxWidth && line) {
+        lines.push(line);
+        consumed += line.length;
+        line = chars[i];
+        if (lines.length === maxLines) {
+          line = '';
+          break;
+        }
+      } else {
+        line = next;
+      }
+    }
+
+    if (line && lines.length < maxLines) {
+      lines.push(line);
+      consumed += line.length;
+    }
+
+    if (consumed < chars.length && lines.length) {
+      var last = lines[lines.length - 1];
+      while (last && ctx.measureText(last + '…').width > maxWidth) {
+        last = last.slice(0, -1);
+      }
+      lines[lines.length - 1] = last + '…';
+    }
+
+    return lines;
+  }
+
+  function drawChips(ctx, items, centerX, top, size, gap) {
+    if (!items.length) return;
+
+    ctx.save();
+    ctx.font = font(size, 600);
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+
+    var widths = items.map(function (text) {
+      return ctx.measureText(text).width + size * 1.3;
+    });
+    var total = 0;
+    widths.forEach(function (w) { total += w; });
+    total += gap * (items.length - 1);
+
+    var x = centerX - total / 2;
+    var height = size + 18;
+
+    items.forEach(function (text, i) {
+      var w = widths[i];
+      roundRect(ctx, x, top, w, height, height / 2);
+      ctx.fillStyle = '#edeaff';
+      ctx.fill();
+      ctx.fillStyle = '#5a50c8';
+      ctx.fillText(text, x + w / 2, top + height / 2 + 1);
+      x += w + gap;
+    });
+
+    ctx.restore();
+  }
+
+  function drawQR(ctx, text, x, y, size) {
+    if (!text) {
+      ctx.fillStyle = '#f4f2fc';
+      roundRect(ctx, x, y, size, size, 18);
+      ctx.fill();
+      ctx.fillStyle = '#9a96b4';
+      ctx.font = font(16, 600);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('未配置二维码地址', x + size / 2, y + size / 2);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      return;
+    }
+
+    if (typeof qrcode !== 'function') {
+      throw new Error('QR encoder is not loaded');
+    }
+    if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    }
+
+    var qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+
+    var count = qr.getModuleCount();
+    var quiet = 4;
+    var total = count + quiet * 2;
+    // 用整数像素绘制模块，避免小数尺寸导致模块粘连
+    var cell = Math.max(1, Math.floor(size / total));
+    var drawSize = cell * total;
+    var offsetX = x + Math.floor((size - drawSize) / 2);
+    var offsetY = y + Math.floor((size - drawSize) / 2);
+
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, x, y, size, size, 10);
+    ctx.fill();
+
+    ctx.fillStyle = '#232338';
+    for (var row = 0; row < count; row += 1) {
+      for (var col = 0; col < count; col += 1) {
+        if (!qr.isDark(row, col)) continue;
+        var px = offsetX + (col + quiet) * cell;
+        var py = offsetY + (row + quiet) * cell;
+        ctx.fillRect(px, py, cell, cell);
+      }
+    }
+  }
+
+  function render(opts) {
+    opts = opts || {};
+    var config = opts.config || {};
+    var share = config.share || {};
+    var result = opts.result || {};
+    var prefs = opts.prefs || {};
+    var dimensions = opts.dimensions || [];
+    var score = opts.score || 0;
+    var reason = opts.reason || '';
+    var shareUrl = opts.shareUrl || '';
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas is not supported');
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    /* 背景 */
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#5f52d6');
+    bg.addColorStop(0.55, '#7d64e6');
+    bg.addColorStop(1, '#a180f2');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(80, 120, 160, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(700, 300, 120, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(120, 1120, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    /* 头部 */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.font = font(21, 600);
+    ctx.fillText(share.brand || 'CITY SOUL MATCH · 2026', W / 2, 72);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = font(34, 800);
+    ctx.fillText(share.headline || config.title || '城市匹配测试', W / 2, 124);
+
+    /* 白色内容卡 */
+    var cardX = 50;
+    var cardY = 172;
+    var cardW = 650;
+    var cardH = 850;
+    ctx.save();
+    ctx.shadowColor = 'rgba(30,20,80,.22)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 12;
+    ctx.fillStyle = 'rgba(255,255,255,.97)';
+    roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+    ctx.fill();
+    ctx.restore();
+
+    var centerX = W / 2;
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8b86a8';
+    ctx.font = font(23, 600);
+    ctx.fillText((config.copy && config.copy.posterLabel) || '我的匹配结果', centerX, 232);
+
+    ctx.fillStyle = '#6157d8';
+    ctx.font = font(104, 900);
+    ctx.fillText(score + '%', centerX, 340);
+
+    ctx.fillStyle = '#24243a';
+    ctx.font = font(72, 900);
+    ctx.fillText(result.name || '', centerX, 430);
+
+    ctx.fillStyle = '#8b86a8';
+    ctx.font = font(24, 500);
+    ctx.fillText([result.region, result.group].filter(Boolean).join(' · '), centerX, 470);
+
+    drawChips(ctx, (result.tags || []).slice(0, 3), centerX, 500, 21, 12);
+
+    if (Array.isArray(result.kw) && result.kw.length) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8b86a8';
+      ctx.font = font(19, 500);
+      ctx.fillText(result.kw.slice(0, 3).join(' · '), centerX, 572);
+    }
+
+    ctx.strokeStyle = '#ece9f8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(110, 600);
+    ctx.lineTo(640, 600);
+    ctx.stroke();
+
+    /* 匹配理由 */
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#6157d8';
+    ctx.font = font(21, 800);
+    ctx.fillText('匹配理由', 110, 640);
+
+    ctx.fillStyle = '#4c4968';
+    ctx.font = font(22, 500);
+    var reasonLines = wrapText(ctx, reason, 530, 5);
+    var lineY = 678;
+    reasonLines.forEach(function (line) {
+      ctx.fillText(line, 110, lineY);
+      lineY += 34;
+    });
+
+    /* 偏好画像 */
+    var topDims = dimensions.map(function (dim) {
+      var value = prefs[dim.key] == null ? 50 : prefs[dim.key];
+      return { name: dim.name, value: Math.round(value), diff: Math.abs(value - 50) };
+    }).sort(function (a, b) {
+      return b.diff - a.diff;
+    }).slice(0, 3);
+
+    ctx.fillStyle = '#6157d8';
+    ctx.font = font(21, 800);
+    ctx.fillText((config.copy && config.copy.profileShort) || '你的偏好', 110, 860);
+
+    var barY = 892;
+    topDims.forEach(function (dim) {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#6a6784';
+      ctx.font = font(19, 600);
+      ctx.fillText(dim.name, 110, barY + 6);
+
+      var trackX = 240;
+      var trackW = 320;
+      var trackH = 12;
+
+      ctx.fillStyle = '#eeebf9';
+      roundRect(ctx, trackX, barY - 5, trackW, trackH, 6);
+      ctx.fill();
+
+      var fillW = Math.max(6, trackW * (dim.value / 100));
+      var barGrad = ctx.createLinearGradient(trackX, 0, trackX + trackW, 0);
+      barGrad.addColorStop(0, '#7c6bea');
+      barGrad.addColorStop(1, '#a184f2');
+      ctx.fillStyle = barGrad;
+      roundRect(ctx, trackX, barY - 5, fillW, trackH, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#6157d8';
+      ctx.font = font(18, 800);
+      ctx.textAlign = 'right';
+      ctx.fillText(String(dim.value), 640, barY + 6);
+
+      barY += 34;
+    });
+
+    /* 二维码 */
+    var qrSize = 200;
+    var qrX = 65;
+    var qrY = 1045;
+    drawQR(ctx, shareUrl, qrX, qrY, qrSize);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = font(28, 800);
+    ctx.fillText('扫码打开测试', 298, 1104);
+
+    ctx.fillStyle = 'rgba(255,255,255,.86)';
+    ctx.font = font(20, 500);
+    var ctaLines = wrapText(ctx, share.cta || '测测你适合哪座城市', 370, 2);
+    var ctaY = 1142;
+    ctaLines.forEach(function (line) {
+      ctx.fillText(line, 298, ctaY);
+      ctaY += 30;
+    });
+
+    if (share.contact) {
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.font = font(19, 600);
+      var contactLines = wrapText(ctx, share.contact, 370, 1);
+      if (contactLines.length) ctx.fillText(contactLines[0], 298, ctaY + 4);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.font = font(18, 500);
+    ctx.fillText(share.footer || '结果仅供娱乐参考', W / 2, 1290);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  window.CityPoster = { render: render };
+})();
+
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('app-data');
+  var parsed;
+  try {
+    parsed = JSON.parse(dataEl.textContent);
+  } catch (e) {
+    document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">数据解析失败，请重新构建页面。</p>';
+    return;
+  }
+
+  var DATA = parsed || {};
+  var config = DATA.config || {};
+  var COPY = config.copy || {};
+  var dimensions = Array.isArray(DATA.dimensions) ? DATA.dimensions : [];
+  var questions = Array.isArray(DATA.questions) ? DATA.questions : [];
+  var results = Array.isArray(DATA.results) ? DATA.results : [];
+  var DIM_KEYS = dimensions.map(function (d) { return d.key; });
+  var TOKEN_KEY = 'soulmatch.token.v1';
+  var ACCESS = config.access || {};
+  var IS_STATIC = ACCESS.mode === 'static';
+  var app = document.getElementById('app');
+
+  var state = {
+    screen: 'code',
+    current: 0,
+    answers: {},
+    token: null,
+    timer: null,
+    locked: false,
+    lastResult: null
+  };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function clamp(n, lo, hi) {
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function accessUnlockKey() {
+    return 'soulmatch.unlock.' + (config.slug || 'default');
+  }
+
+  function sha256Hex(str) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buffer) {
+      var bytes = new Uint8Array(buffer);
+      var hex = '';
+      for (var i = 0; i < bytes.length; i++) {
+        hex += bytes[i].toString(16).padStart(2, '0');
+      }
+      return hex;
+    });
+  }
+
+  function loadToken() {
+    try {
+      var raw = localStorage.getItem(TOKEN_KEY);
+      if (!raw) return null;
+      var token = JSON.parse(raw);
+      if (!token || !token.token || !token.exp || Number(token.exp) < Date.now() + 30000) {
+        localStorage.removeItem(TOKEN_KEY);
+        return null;
+      }
+      return token;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function api(path, body) {
+    return fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (!res.ok || !json.ok) {
+          var err = new Error(json.error || '请求失败，请稍后再试');
+          err.status = res.status;
+          throw err;
+        }
+        return json;
+      });
+    });
+  }
+
+  function showScreen(name) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.toggle('active', screens[i].id === 'screen-' + name);
+    }
+    state.screen = name;
+    window.scrollTo(0, 0);
+    if (name === 'code') {
+      var input = document.getElementById('code-input');
+      if (input) {
+        setTimeout(function () { input.focus(); }, 60);
+      }
+    }
+  }
+
+  function mount() {
+    var stats = Array.isArray(config.stats) && config.stats.length ? config.stats : [
+      { icon: '❓', num: questions.length + '道', desc: '精选题目' },
+      { icon: '⏱️', num: '约2分钟', desc: '轻松完成' },
+      { icon: '🎯', num: results.length + '个', desc: '匹配结果' },
+      { icon: '🧭', num: dimensions.length + '维度', desc: '偏好匹配' }
+    ];
+
+    var statsHTML = stats.map(function (s) {
+      return '<div class="stat-card">' +
+        '<span class="stat-icon">' + esc(s.icon) + '</span>' +
+        '<span class="stat-num">' + esc(s.num) + '</span>' +
+        '<span class="stat-desc">' + esc(s.desc) + '</span>' +
+        '</div>';
+    }).join('');
+
+    var dimListHTML = dimensions.map(function (d) {
+      return '<div class="dim-item">' +
+        '<span class="dim-icon">' + esc(d.icon) + '</span>' +
+        '<div><span class="dim-name">' + esc(d.name) + '</span>' +
+        '<span class="dim-desc"> — ' + esc(d.desc || d.high) + '</span></div>' +
+        '</div>';
+    }).join('');
+
+    app.innerHTML =
+      '<section class="screen" id="screen-code">' +
+        '<div class="wrap">' +
+          '<div class="icon-box">🔐</div>' +
+          '<h1 class="hero-title">' + esc(config.codeTitle || config.title || '匹配测试') + '</h1>' +
+          '<p class="hero-sub">' + esc(config.subtitle) + '</p>' +
+          '<div class="card code-card">' +
+            '<label class="code-label" for="code-input">🔑 ' + esc(config.codeHint || '请输入访问码') + '</label>' +
+            '<input id="code-input" class="code-input" type="text" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="' + esc(config.codePlaceholder || '输入访问码') + '">' +
+            '<p class="code-err" id="code-err" role="alert" hidden></p>' +
+            '<p class="code-hint">' + esc(ACCESS.hint || (IS_STATIC ? '请输入访问码，向卖家或客服获取' : '访问码由客服发放，一人一码，请勿转发')) + '</p>' +
+          '</div>' +
+          '<div class="info-box">' +
+            '<p class="info-title">ℹ️ 说明</p>' +
+            '<p class="info-text">' + esc(config.footer) + '</p>' +
+          '</div>' +
+          '<button class="btn btn-primary" id="code-submit" type="button">→ 验证并开始</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="screen" id="screen-intro">' +
+        '<div class="wrap">' +
+          '<div class="icon-box">🧭</div>' +
+          '<h1 class="hero-title">' + esc(config.introTitle || config.title) + '</h1>' +
+          '<p class="hero-sub">' + esc(config.subtitle) + '</p>' +
+          '<div class="stats-grid">' + statsHTML + '</div>' +
+          '<div class="card">' +
+            '<p class="card-title">📋 测试说明</p>' +
+            '<p class="decl">' + esc(config.introDesc) + '</p>' +
+            '<div class="dim-list">' + dimListHTML + '</div>' +
+          '</div>' +
+          '<button class="btn btn-primary" id="start-btn" type="button">开始测试</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="screen" id="screen-quiz">' +
+        '<div class="wrap">' +
+          '<div class="quiz-head">' +
+            '<div class="quiz-meta"><span id="q-cat"></span><span id="q-count"></span></div>' +
+            '<div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>' +
+            '<div class="quiz-pct" id="q-pct"></div>' +
+          '</div>' +
+          '<div class="q-card">' +
+            '<p class="q-text" id="q-text"></p>' +
+            '<div class="opts" id="opts"></div>' +
+          '</div>' +
+          '<div class="quiz-nav">' +
+            '<button class="nav-btn" id="prev-btn" type="button">‹ 上一题</button>' +
+            '<p class="auto-hint" id="auto-hint">点击选项自动进入下一题</p>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="screen" id="screen-result">' +
+        '<div class="wide">' +
+          '<div class="result-hero">' +
+            '<p class="result-eyebrow">' + esc(COPY.eyebrow || '你的性格与这里最匹配') + '</p>' +
+            '<div class="result-emoji">📍</div>' +
+            '<div class="match-pct" id="r-pct">--%</div>' +
+            '<h2 class="result-name" id="r-name"></h2>' +
+            '<p class="result-region" id="r-region"></p>' +
+            '<div class="tag-row" id="r-tags"></div>' +
+            '<div class="tag-row" id="r-kw"></div>' +
+            '<div class="reason-box">' +
+              '<span class="reason-title">💫 匹配理由</span>' +
+              '<p class="reason-text" id="r-reason"></p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<p class="card-title">' + esc(COPY.profileTitle || '你的偏好画像') + '</p>' +
+            '<div class="dim-grid" id="dim-grid"></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<p class="card-title">' + esc(COPY.others || '其他适合你的结果') + '</p>' +
+            '<div class="others" id="others"></div>' +
+          '</div>' +
+          '<button class="btn btn-primary" id="poster-btn" type="button">生成结果海报</button>' +
+          '<button class="btn btn-secondary" id="restart-btn" type="button">↺ 重新测试</button>' +
+          '<p class="footer">' + esc(config.footer) + '</p>' +
+        '</div>' +
+      '</section>' +
+
+      '<div class="poster-modal" id="poster-modal" hidden>' +
+        '<div class="poster-sheet" role="dialog" aria-modal="true" aria-label="结果海报">' +
+          '<button class="poster-close" id="poster-close" type="button" aria-label="关闭">×</button>' +
+          '<img class="poster-img" id="poster-img" alt="结果海报">' +
+          '<div class="poster-actions">' +
+            '<a class="btn btn-primary" id="poster-download" download="city-match.png">保存图片</a>' +
+            '<p class="poster-hint">手机上长按图片保存，或直接截图分享</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var codeInput = document.getElementById('code-input');
+    codeInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') submitCode();
+    });
+    codeInput.addEventListener('input', function () {
+      document.getElementById('code-err').hidden = true;
+      codeInput.classList.remove('shake');
+    });
+
+    document.getElementById('code-submit').addEventListener('click', submitCode);
+    document.getElementById('start-btn').addEventListener('click', startQuiz);
+    document.getElementById('prev-btn').addEventListener('click', prevQuestion);
+    document.getElementById('restart-btn').addEventListener('click', resetQuiz);
+    document.getElementById('poster-btn').addEventListener('click', openPoster);
+    document.getElementById('poster-close').addEventListener('click', closePoster);
+    document.getElementById('poster-modal').addEventListener('click', function (e) {
+      if (e.target === e.currentTarget) closePoster();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !document.getElementById('poster-modal').hidden) closePoster();
+    });
+  }
+
+  function showCodeError(message) {
+    var err = document.getElementById('code-err');
+    var input = document.getElementById('code-input');
+    err.textContent = message;
+    err.hidden = false;
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+  }
+
+  function submitCode() {
+    var input = document.getElementById('code-input');
+    var button = document.getElementById('code-submit');
+    var code = (input.value || '').trim().toUpperCase();
+    document.getElementById('code-err').hidden = true;
+
+    if (!code) {
+      showCodeError('请输入访问码');
+      input.focus();
+      return;
+    }
+
+    if (IS_STATIC) {
+      verifyStaticCode(code, button);
+    } else {
+      verifyServerCode(code, button);
+    }
+  }
+
+  function verifyStaticCode(code, button) {
+    var hashes = Array.isArray(ACCESS.hashes) ? ACCESS.hashes : [];
+
+    if (!window.crypto || !window.crypto.subtle) {
+      showCodeError('当前浏览器环境不支持，请用 http/https 地址打开');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = '验证中…';
+
+    sha256Hex(code).then(function (hash) {
+      if (hashes.indexOf(hash) !== -1) {
+        try { localStorage.setItem(accessUnlockKey(), '1'); } catch (e) {}
+        showScreen('intro');
+      } else {
+        showCodeError('访问码错误，请重试');
+      }
+    }).catch(function () {
+      showCodeError('校验失败，请重试');
+    }).finally(function () {
+      button.disabled = false;
+      button.textContent = '→ 验证并开始';
+    });
+  }
+
+  function verifyServerCode(code, button) {
+    button.disabled = true;
+    button.textContent = '验证中…';
+
+    api('/api/redeem', { code: code, theme: config.slug || '' })
+      .then(function (res) {
+        var token = {
+          token: res.token,
+          exp: Number(res.exp) || Date.now() + 7 * 24 * 3600 * 1000
+        };
+        try { localStorage.setItem(TOKEN_KEY, JSON.stringify(token)); } catch (e) {}
+        state.token = token;
+        showScreen('intro');
+      })
+      .catch(function (e) {
+        showCodeError(e.message || '网络连接失败，请稍后再试');
+      })
+      .finally(function () {
+        button.disabled = false;
+        button.textContent = '→ 验证并开始';
+      });
+  }
+
+  function startQuiz() {
+    state.current = 0;
+    state.answers = {};
+    state.locked = false;
+    showScreen('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = questions[state.current];
+    if (!q) return;
+
+    state.locked = false;
+    var total = questions.length;
+    var pct = Math.round(((state.current + 1) / total) * 100);
+
+    document.getElementById('q-cat').textContent = q.cat || '';
+    document.getElementById('q-count').textContent = '问题 ' + (state.current + 1) + ' / ' + total;
+    document.getElementById('q-pct').textContent = pct + '%';
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('q-text').textContent = q.q;
+
+    var prev = document.getElementById('prev-btn');
+    prev.disabled = state.current === 0;
+    prev.style.opacity = state.current === 0 ? '0.35' : '1';
+    document.getElementById('auto-hint').style.opacity = '1';
+
+    var picked = state.answers[q.id];
+    var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    var opts = document.getElementById('opts');
+    opts.innerHTML = '';
+
+    (q.opts || []).forEach(function (opt, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (picked && picked.idx === i ? ' selected' : '');
+      btn.innerHTML =
+        '<span class="opt-key">' + letters[i] + '</span>' +
+        '<span class="opt-text"></span>' +
+        '<span class="opt-dot">' + (picked && picked.idx === i ? '●' : '○') + '</span>';
+      btn.querySelector('.opt-text').textContent = opt.t;
+      btn.addEventListener('click', function () { selectOption(opt, i); });
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectOption(opt, idx) {
+    if (state.locked) return;
+    state.locked = true;
+
+    var q = questions[state.current];
+    state.answers[q.id] = { idx: idx, w: opt.w || {} };
+
+    var nodes = document.querySelectorAll('#opts .opt');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.remove('selected');
+      var dot = nodes[i].querySelector('.opt-dot');
+      if (dot) dot.textContent = '○';
+    }
+    if (nodes[idx]) {
+      nodes[idx].classList.add('selected');
+      nodes[idx].querySelector('.opt-dot').textContent = '●';
+    }
+
+    document.getElementById('auto-hint').style.opacity = '0';
+    if (state.timer) clearTimeout(state.timer);
+    state.timer = setTimeout(function () {
+      state.timer = null;
+      if (state.current >= questions.length - 1) {
+        showResults();
+      } else {
+        state.current += 1;
+        renderQuestion();
+      }
+    }, 140);
+  }
+
+  function prevQuestion() {
+    if (state.current === 0) return;
+    if (state.timer) {
+      clearTimeout(state.timer);
+      state.timer = null;
+    }
+    state.locked = false;
+    state.current -= 1;
+    renderQuestion();
+  }
+
+  function buildPrefs() {
+    var prefs = {};
+    DIM_KEYS.forEach(function (key) { prefs[key] = 50; });
+
+    Object.keys(state.answers).forEach(function (qid) {
+      var weights = state.answers[qid].w || {};
+      Object.keys(weights).forEach(function (key) {
+        if (key in prefs) {
+          prefs[key] = clamp(prefs[key] + Number(weights[key] || 0), 0, 100);
+        }
+      });
+    });
+
+    return prefs;
+  }
+
+  function matchScore(prefs, item) {
+    var total = 0;
+    DIM_KEYS.forEach(function (key) {
+      var userValue = prefs[key] == null ? 50 : prefs[key];
+      var itemValue = item.p && item.p[key] != null ? item.p[key] : 50;
+      total += 100 - Math.abs(userValue - itemValue);
+    });
+    return Math.round(total / DIM_KEYS.length);
+  }
+
+  function fillTemplate(template, values) {
+    return template.replace(/\{(\w+)\}/g, function (match, key) {
+      return values[key] == null ? '' : values[key];
+    });
+  }
+
+  var REASON_HIGH = [
+    '{city}的{dimHigh}正是你内心向往的部分，「{dimName}」这一项与你的偏好高度重合。',
+    '你重视「{dimName}」，而{city}恰好把{dimHigh}做到了你心里。',
+    '在「{dimName}」这件事上，{city}的{dimHigh}和你期待的样子很接近。'
+  ];
+  var REASON_LOW = [
+    '{city}并不刻意强调{dimName}，这种{dimLow}的路线反而更贴近你的真实喜好。',
+    '你对「{dimName}」没有太高要求，{city}的{dimLow}反而让你更自在。'
+  ];
+  var REASON_CLOSE = [
+    '{city}在{dimName}上的分寸和你的期待相当接近，不会让你有落差。',
+    '「{dimName}」这一项，{city}的节奏和你刚好合拍。'
+  ];
+
+  function makeReason(prefs, item) {
+    var dimMap = {};
+    dimensions.forEach(function (d) { dimMap[d.key] = d; });
+
+    var userTop = DIM_KEYS.map(function (key) {
+      return { key: key, diff: Math.abs((prefs[key] || 50) - 50) };
+    }).sort(function (a, b) { return b.diff - a.diff; }).slice(0, 3);
+
+    var matchTop = DIM_KEYS.map(function (key) {
+      var itemValue = item.p && item.p[key] != null ? item.p[key] : 50;
+      return { key: key, match: 100 - Math.abs((prefs[key] || 50) - itemValue) };
+    }).sort(function (a, b) { return b.match - a.match; }).slice(0, 3);
+
+    var used = [];
+    var seen = {};
+    userTop.concat(matchTop).forEach(function (entry) {
+      if (!seen[entry.key] && used.length < 4) {
+        seen[entry.key] = true;
+        used.push(entry.key);
+      }
+    });
+
+    var out = '根据你的选择，' + item.name + (COPY.reasonLead || '与你的偏好最合拍') + '。';
+    var highIndex = 0;
+    var lowIndex = 0;
+    var closeIndex = 0;
+
+    used.slice(0, 3).forEach(function (key) {
+      var dim = dimMap[key];
+      if (!dim) return;
+      var userValue = prefs[key] == null ? 50 : prefs[key];
+      var itemValue = item.p && item.p[key] != null ? item.p[key] : 50;
+      var values = {
+        city: item.name,
+        dimName: dim.name,
+        dimHigh: dim.high,
+        dimLow: dim.low
+      };
+
+      if (userValue >= 55 && itemValue >= 55) {
+        out += fillTemplate(REASON_HIGH[highIndex % REASON_HIGH.length], values);
+        highIndex += 1;
+      } else if (userValue < 45 && itemValue < 45) {
+        out += fillTemplate(REASON_LOW[lowIndex % REASON_LOW.length], values);
+        lowIndex += 1;
+      } else if (Math.abs(userValue - itemValue) <= 20) {
+        out += fillTemplate(REASON_CLOSE[closeIndex % REASON_CLOSE.length], values);
+        closeIndex += 1;
+      }
+    });
+
+    return out + '综合来看，' + item.name + (COPY.reasonTail || '就是最适合你的选择') + '。';
+  }
+
+  function showResults() {
+    var prefs = buildPrefs();
+    var ranked = results.map(function (item) {
+      return { item: item, score: matchScore(prefs, item) };
+    }).sort(function (a, b) { return b.score - a.score; });
+
+    var top = ranked[0];
+    if (!top) return;
+    var item = top.item;
+
+    document.getElementById('r-pct').textContent = top.score + '%';
+    document.getElementById('r-name').textContent = item.name;
+    document.getElementById('r-region').textContent = [item.region, item.group].filter(Boolean).join(' · ');
+    document.getElementById('r-tags').innerHTML = (item.tags || []).map(function (t) {
+      return '<span class="tag-chip">' + esc(t) + '</span>';
+    }).join('');
+    document.getElementById('r-kw').innerHTML = (item.kw || []).map(function (t) {
+      return '<span class="kw-chip">' + esc(t) + '</span>';
+    }).join('');
+    var reasonText = makeReason(prefs, item);
+    document.getElementById('r-reason').textContent = reasonText;
+
+    var grid = document.getElementById('dim-grid');
+    grid.innerHTML = '';
+    dimensions.forEach(function (dim) {
+      var value = Math.round(prefs[dim.key] == null ? 50 : prefs[dim.key]);
+      var row = document.createElement('div');
+      row.className = 'dim-row';
+      row.innerHTML =
+        '<span class="dim-label">' + esc(dim.icon + ' ' + dim.name) + '</span>' +
+        '<span class="dim-track"><span class="dim-bar" style="width:' + value + '%"></span></span>' +
+        '<span class="dim-val">' + value + '</span>';
+      grid.appendChild(row);
+    });
+
+    var wrap = document.getElementById('others');
+    wrap.innerHTML = '';
+    ranked.slice(1, 6).forEach(function (entry) {
+      var city = entry.item;
+      var topDims = DIM_KEYS.map(function (key) {
+        var userValue = prefs[key] == null ? 50 : prefs[key];
+        var itemValue = city.p && city.p[key] != null ? city.p[key] : 50;
+        var match = 100 - Math.abs(userValue - itemValue);
+        var interest = Math.abs(userValue - 50);
+        // 优先展示真正匹配的维度，其中用户明确在意的排在前面
+        var tier = (match >= 65 ? 2 : 0) + (interest >= 10 && match >= 65 ? 1 : 0);
+        return { key: key, match: match, tier: tier };
+      }).sort(function (a, b) { return b.tier - a.tier || b.match - a.match; }).slice(0, 3).map(function (x) {
+        for (var i = 0; i < dimensions.length; i++) {
+          if (dimensions[i].key === x.key) return dimensions[i].name;
+        }
+        return x.key;
+      });
+
+      var card = document.createElement('div');
+      card.className = 'other-card';
+      card.innerHTML =
+        '<div class="other-top"><span class="other-name">📍 ' + esc(city.name) + '</span>' +
+        '<span class="other-score">' + entry.score + '%</span></div>' +
+        '<p class="other-region">' + esc([city.region, city.group].filter(Boolean).join(' · ')) + '</p>' +
+        '<div class="tag-row">' + (city.tags || []).map(function (t) {
+          return '<span class="tag-chip sm">' + esc(t) + '</span>';
+        }).join('') + '</div>' +
+        '<p class="other-desc">' + esc(city.name + '在' + topDims.join('、') + '等方面与你的偏好高度吻合，匹配度 ' + entry.score + '%。' + (city.desc || '')) + '</p>';
+      wrap.appendChild(card);
+    });
+
+    state.lastResult = {
+      item: item,
+      score: top.score,
+      prefs: prefs,
+      reason: reasonText
+    };
+
+    showScreen('result');
+    reportCompletion(item.id);
+  }
+
+  function reportCompletion(resultId) {
+    if (IS_STATIC) return;
+    if (!state.token || !state.token.token) return;
+    api('/api/complete', { token: state.token.token, resultId: resultId }).catch(function () {});
+  }
+
+  function openPoster() {
+    if (!state.lastResult) return;
+
+    var button = document.getElementById('poster-btn');
+    try {
+      var share = config.share || {};
+      var sharePath = location.pathname.replace(/\/index\.html$/, '/');
+      var shareUrl = share.url || ((location.protocol === 'http:' || location.protocol === 'https:')
+        ? location.origin + sharePath
+        : '');
+
+      // 海报空间有限，取前 3 句，避免出现半句省略号
+      var posterReason = String(state.lastResult.reason || '')
+        .split('。')
+        .filter(Boolean)
+        .slice(0, 3)
+        .join('。');
+      if (posterReason) posterReason += '。';
+
+      var dataUrl = window.CityPoster.render({
+        config: config,
+        result: state.lastResult.item,
+        score: state.lastResult.score,
+        prefs: state.lastResult.prefs,
+        dimensions: dimensions,
+        reason: posterReason,
+        shareUrl: shareUrl
+      });
+
+      document.getElementById('poster-img').src = dataUrl;
+      var download = document.getElementById('poster-download');
+      download.href = dataUrl;
+      download.setAttribute('download', 'city-match-' + (state.lastResult.item.id || 'result') + '.png');
+      document.getElementById('poster-modal').hidden = false;
+      document.body.classList.add('no-scroll');
+    } catch (err) {
+      console.error('[poster]', err);
+      button.textContent = '海报生成失败，请直接截图分享';
+      setTimeout(function () {
+        button.textContent = '生成结果海报';
+      }, 2400);
+    }
+  }
+
+  function closePoster() {
+    document.getElementById('poster-modal').hidden = true;
+    document.body.classList.remove('no-scroll');
+    document.getElementById('poster-img').removeAttribute('src');
+    document.getElementById('poster-download').removeAttribute('href');
+  }
+
+  function resetQuiz() {
+    state.current = 0;
+    state.answers = {};
+    state.locked = false;
+    showScreen('intro');
+  }
+
+  mount();
+
+  if (IS_STATIC) {
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(accessUnlockKey()) === '1'; } catch (e) {}
+    showScreen(unlocked ? 'intro' : 'code');
+  } else {
+    state.token = loadToken();
+    showScreen(state.token ? 'intro' : 'code');
+  }
+})();
+</script>
+</body>
+</html>
