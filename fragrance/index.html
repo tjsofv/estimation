@@ -3863,27 +3863,37 @@ var qrcode = function() {
   }
 
   function buildPrefs() {
-    var prefs = {};
-    DIM_KEYS.forEach(function (key) { prefs[key] = 50; });
+    // 题目加到 40 道后，权重容易累计到 0/100 极值，导致匹配分偏低；
+    // 这里先累加原始偏差，再整体缩放回合理区间。
+    var SCALE = 0.5;
+    var raw = {};
+    DIM_KEYS.forEach(function (key) { raw[key] = 0; });
 
     Object.keys(state.answers).forEach(function (qid) {
       var weights = state.answers[qid].w || {};
       Object.keys(weights).forEach(function (key) {
-        if (key in prefs) {
-          prefs[key] = clamp(prefs[key] + Number(weights[key] || 0), 0, 100);
+        if (key in raw) {
+          raw[key] += Number(weights[key] || 0);
         }
       });
+    });
+
+    var prefs = {};
+    DIM_KEYS.forEach(function (key) {
+      prefs[key] = clamp(50 + raw[key] * SCALE, 0, 100);
     });
 
     return prefs;
   }
 
   function matchScore(prefs, item) {
+    // 降低差异的扣分力度，让匹配百分比更接近体感（0.7 = 差异打七折）
+    var SOFTEN = 0.7;
     var total = 0;
     DIM_KEYS.forEach(function (key) {
       var userValue = prefs[key] == null ? 50 : prefs[key];
       var itemValue = item.p && item.p[key] != null ? item.p[key] : 50;
-      total += 100 - Math.abs(userValue - itemValue);
+      total += 100 - Math.abs(userValue - itemValue) * SOFTEN;
     });
     return Math.round(total / DIM_KEYS.length);
   }
